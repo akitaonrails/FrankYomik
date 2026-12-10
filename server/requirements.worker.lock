@@ -48,7 +48,7 @@ fugashi==1.5.2
     #   manga-ocr
 h11==0.16.0 ; sys_platform != 'emscripten'
     # via httpcore2
-hf-xet==1.7.0 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
+hf-xet==1.8.2 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
     # via huggingface-hub
 httpcore2==2.16.0 ; sys_platform != 'emscripten'
     # via httpx2
@@ -56,9 +56,10 @@ httpx2==2.16.0
     # via huggingface-hub
 httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
     # via httpx2
-huggingface-hub==2.4.0
+huggingface-hub==2.6.0
     # via
     #   -r server/requirements.txt
+    #   kernels
     #   tokenizers
     #   transformers
 idna==3.20
@@ -74,6 +75,8 @@ jaconv==0.5.0
     # via manga-ocr
 jinja2==3.1.6
     # via torch
+kernels==0.19.1
+    # via transformers
 lazy-loader==0.6
     # via scikit-image
 loguru==0.7.3
@@ -163,6 +166,7 @@ opencv-python-headless==5.1.0.95
 packaging==26.3
     # via
     #   huggingface-hub
+    #   kernels
     #   lazy-loader
     #   pytest
     #   scikit-image
@@ -190,13 +194,14 @@ pytest==9.2.0
     # via -r server/requirements.txt
 python-bidi==0.6.11
     # via easyocr
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via
     #   -r server/requirements.txt
     #   easyocr
     #   huggingface-hub
+    #   kernels
     #   transformers
-redis==8.1.0
+redis==8.2.0
     # via -r server/requirements.txt
 regex==2026.9.29
     # via transformers
@@ -232,11 +237,13 @@ tifffile==2026.9.20
     # via scikit-image
 tokenizers==0.23.3
     # via transformers
+tomlkit==0.15.3
+    # via kernels
 tqdm==4.70.1
     # via
     #   huggingface-hub
     #   transformers
-transformers==5.24.1
+transformers==5.27.0
     # via
     #   -r server/requirements.txt
     #   manga-ocr
