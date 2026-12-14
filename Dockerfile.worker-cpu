@@ -1,11 +1,11 @@
 # CPU-only worker — no CUDA, smaller image
-FROM python:3.12-bookworm@sha256:5560e9ab8709f459489e5b8aa696eda8a07ef821e14bb122be62d91234bfa98b AS builder
+FROM python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7 AS builder
 
 WORKDIR /build
 COPY server/requirements.txt server/requirements.worker.lock ./
 # Install CPU-only PyTorch first, then the rest
-RUN pip install --no-cache-dir pip==25.3 && \
-    pip install --no-cache-dir torch==2.9.1 torchvision==0.24.1 \
+RUN pip install --no-cache-dir pip==26.3.1 && \
+    pip install --no-cache-dir torch==2.15.0 torchvision==0.29.2 \
       --index-url https://download.pytorch.org/whl/cpu && \
     grep -v '^simple-lama' requirements.txt > /tmp/requirements-without-lama.txt && \
     pip install --no-cache-dir -c requirements.worker.lock \
@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir pip==25.3 && \
     pip install --no-cache-dir --no-deps "$(grep '^simple-lama' requirements.txt)"
 
 # Runtime
-FROM python:3.12-slim-bookworm@sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 
 ARG APP_UID=1026
 ARG APP_GID=1026

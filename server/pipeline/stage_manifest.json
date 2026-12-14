@@ -195,11 +195,11 @@
     },
     "runtime_requirements": {
       "path": "requirements.txt",
-      "sha256": "6db219514a08cf3238056a163616d79e6adf8b2cc928f64343f933c9e24bbe86"
+      "sha256": "08116c0d083be151ce31b2488a7d7197fe4497e7bfe24f3429e6490ff8e095c2"
     },
     "runtime_requirements_lock": {
       "path": "requirements.worker.lock",
-      "sha256": "52de8dd58d03db8d2c04db89ab67f2dc4ebf0f2177e4a19d8f35ba867f878648"
+      "sha256": "44a215c651a33a1daf9f8643344a7e8acdf6f0d1c9f22e965089aae3c05693da"
     },
     "sfx_font": {
       "path": "fonts/ComicNeue-Bold.otf",
@@ -238,7 +238,7 @@
       "model": {
         "id": "ogkalu/comic-text-and-bubble-detector",
         "weights_revision": "4269a0e53d40419f4746e8b3e30ae7faef3a26c6",
-        "runtime_package": "transformers==5.27.0"
+        "runtime_package": "transformers==5.27.1"
       },
       "prompt": null,
       "output_config": {
@@ -314,7 +314,7 @@
           "model": {
             "id": "JustANormalTinkerer/hayai-ocr-v2",
             "weights_revision": "4a4ce477c9a8841f208b94e1d9ed5c0938965e05",
-            "runtime_package": "transformers==5.27.0",
+            "runtime_package": "transformers==5.27.1",
             "license": "Apache-2.0",
             "files": {
               "config.json": "581b762f1dfd55d0108f3f84e3f157bc762524af37fb0c19a7172a18b75582e2",
@@ -537,7 +537,7 @@
       "model": {
         "id": "ogkalu/comic-text-and-bubble-detector",
         "weights_revision": "4269a0e53d40419f4746e8b3e30ae7faef3a26c6",
-        "runtime_package": "transformers==5.27.0"
+        "runtime_package": "transformers==5.27.1"
       },
       "prompt": null,
       "output_config": {

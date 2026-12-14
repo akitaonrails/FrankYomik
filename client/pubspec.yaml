@@ -1,7 +1,7 @@
 name: frank_client
 description: "Frank Yomik translation client — WebView reader with server-backed translation overlay"
 publish_to: 'none'
-version: 2.0.2+4
+version: 2.1.1
 
 environment:
   sdk: ^3.11.0
@@ -9,10 +9,14 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_inappwebview: ^6.0.0
+  flutter_inappwebview: ^6.1.5
+  # Keep the stable platform ABI while AGP temporarily permits its legacy
+  # ProGuard profile; the current beta ABI requires beta packages everywhere.
+  flutter_inappwebview_android: 1.1.3
+  flutter_inappwebview_platform_interface: 1.3.0+1
   web_socket_channel: ^3.0.0
   http: ^1.0.0
-  flutter_riverpod: ^2.0.0
+  flutter_riverpod: ^3.5.0
   sqflite_common_ffi: ^2.3.0
   path_provider: ^2.1.0
   shared_preferences: ^2.2.0
@@ -21,6 +25,7 @@ dependencies:
   path: ^1.8.0
   uuid: ^4.0.0
   url_launcher: ^6.2.0
+  material_ui: ^1.13.0
 
 dev_dependencies:
   flutter_test:

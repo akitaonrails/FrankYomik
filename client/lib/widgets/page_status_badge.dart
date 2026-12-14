@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/page_job.dart';
 
 /// Small icon badge showing per-page translation status.

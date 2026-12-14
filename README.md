@@ -93,9 +93,9 @@ The protected debug API can also store original/translated page pairs uploaded f
 
 - Python 3.12+
 - [Ollama](https://ollama.ai) with `qwen3:14b` (~9 GB VRAM)
-- Go 1.26.9+
+- Go 1.27.5+
 - Redis
-- Flutter 3.11+ (for the client app)
+- Flutter 3.50.3+ (for the client app)
 
 ## Setup
 
@@ -334,7 +334,7 @@ go test -v .
 # Flutter tests (82 tests; the lens suite needs node)
 cd ../client && flutter test
 
-# Chromium extension (134 unit + 14 browser tests, plus manifest validation)
+# Chromium extension (136 unit + 14 browser tests, plus manifest validation)
 cd ../extension && npm test
 ```
 

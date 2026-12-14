@@ -1,10 +1,10 @@
 {
   "name": "frank-yomik-extension",
   "private": true,
-  "version": "2.1.0",
+  "version": "2.1.1",
   "type": "module",
   "engines": {
-    "node": ">=21"
+    "node": ">=24"
   },
   "scripts": {
     "test": "npm run validate && npm run check:js && npm run test:unit && npm run test:browser",

@@ -11,7 +11,7 @@
 # server/pipeline/stage_manifest.json. Update that manifest with these pins.
 # Japanese OCR (vertical manga and prose text)
 manga-ocr==0.1.16
-transformers==5.27.0
+transformers==5.27.1
 huggingface-hub==2.7.0
 
 # Morphological analysis behind furigana readings. fugashi needs a dictionary;
@@ -36,7 +36,6 @@ simple-lama-inpainting==0.1.0
 redis==8.2.0
 requests==2.34.2
 pyyaml==6.0.4
-deep-translator==1.11.4
 
 # Naver Webtoon scraping
 nodriver==0.50.99

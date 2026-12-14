@@ -163,7 +163,7 @@ npm test          # manifest validation, syntax, unit tests, browser tests
 ```
 
 The unit tests run against a DOM stub. The browser tests drive a real headless
-Chromium over the DevTools protocol — no dependencies, but they need **Node 21
+Chromium over the DevTools protocol — no dependencies, but they need **Node 24
 or newer** (the protocol is spoken over a WebSocket, which Node exposes
 globally only from 21) and a browser they can actually drive. Where either is
 missing they skip with the reason rather than failing. They exist because some behaviour
