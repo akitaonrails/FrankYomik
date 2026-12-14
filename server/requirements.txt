@@ -12,7 +12,7 @@
 # Japanese OCR (vertical manga and prose text)
 manga-ocr==0.1.16
 transformers==5.27.0
-huggingface-hub==2.6.0
+huggingface-hub==2.7.0
 
 # Morphological analysis behind furigana readings. fugashi needs a dictionary;
 # unidic-lite is the one kindle/furigana.py is tuned against.
