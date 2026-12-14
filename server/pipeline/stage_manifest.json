@@ -195,11 +195,11 @@
     },
     "runtime_requirements": {
       "path": "requirements.txt",
-      "sha256": "296137730c259bb9f687e6cdc1190409d6613f91113039c4d0bb9b7f3b5960f6"
+      "sha256": "6db219514a08cf3238056a163616d79e6adf8b2cc928f64343f933c9e24bbe86"
     },
     "runtime_requirements_lock": {
       "path": "requirements.worker.lock",
-      "sha256": "543a556894b0c95956b12feac83465405946b32d525405a57be0302f73cc8033"
+      "sha256": "52de8dd58d03db8d2c04db89ab67f2dc4ebf0f2177e4a19d8f35ba867f878648"
     },
     "sfx_font": {
       "path": "fonts/ComicNeue-Bold.otf",
