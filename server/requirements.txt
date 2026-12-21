@@ -12,7 +12,7 @@
 # Japanese OCR (vertical manga and prose text)
 manga-ocr==0.1.16
 transformers==5.27.1
-huggingface-hub==2.7.0
+huggingface-hub==2.8.0
 
 # Morphological analysis behind furigana readings. fugashi needs a dictionary;
 # unidic-lite is the one kindle/furigana.py is tuned against.
@@ -33,9 +33,9 @@ easyocr==1.7.2
 simple-lama-inpainting==0.1.0
 
 # Services and IO
-redis==8.2.0
+redis==8.2.1
 requests==2.34.2
-pyyaml==6.0.4
+pyyaml==6.0.5
 
 # Naver Webtoon scraping
 nodriver==0.50.99
