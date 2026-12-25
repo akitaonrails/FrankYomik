@@ -1,7 +1,7 @@
 name: frank_client
 description: "Frank Yomik translation client — WebView reader with server-backed translation overlay"
 publish_to: 'none'
-version: 2.1.1
+version: 2.1.2
 
 environment:
   sdk: ^3.11.0
