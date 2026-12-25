@@ -70,3 +70,22 @@ temporary-directory handling. Version 2.0.1 updates `requests` from 2.32.5 to
 the refresh date. Both versions are newer than Dependabot's initial proposed
 fixes. The universal worker lock and pipeline fingerprint were regenerated so
 API and worker cache identity changes with the runtime dependency set.
+
+## v2.1.2 advisory review (CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9)
+
+GitHub Dependabot Alert #44 flagged `Pillow==13.0.0` for `CVE-2026-137940`
+(`GHSA-rr9w-vmjp-9cg9`, Medium): an `INT32_MIN / -1` or `% -1` SIGFPE in
+`PIL.ImageMath` on signed 32-bit mode-`I` images (e.g. crafted TIFF). At the
+v2.1.2 release date, `Pillow 13.0.0` remains the latest published PyPI release
+(`first_patched_version: null`). Independent verification confirmed:
+
+- Neither Frank Yomik nor any installed third-party package in the worker
+  environment imports or calls `PIL.ImageMath`.
+- `decode_image_bytes()` (`server/kindle/image_utils.py`) restricts untrusted
+  uploads to `JPEG`, `PNG`, and `WEBP` before pixel decode and converts to
+  `RGB`; `resolve_artifact()` (`server/pipeline/artifacts.py`) accepts `PNG`
+  only. An adversarial mode-`I` `INT32_MIN` TIFF regression test verifies
+  rejection at the decode boundary.
+
+Dependabot Alert #44 was dismissed as `not_used` with this evidence. Pillow
+will be bumped once upstream publishes a release containing commit `f1d7ae175`.

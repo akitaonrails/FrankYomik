@@ -119,6 +119,25 @@ class TestDecodeImageBytes:
         assert img_pil.size == (12, 3_000)
         assert img_cv.shape == (3_000, 12, 3)
 
+    def test_rejects_mode_i_tiff_before_pixel_decode(self):
+        """Regression guard for Pillow CVE-2026-137940 (mode-I TIFF boundary)."""
+        import io
+        import pytest
+
+        # Adversarial input: signed 32-bit mode-I TIFF carrying INT32_MIN.
+        tiff = Image.new("I", (2, 2))
+        tiff.putpixel((0, 0), -2_147_483_648)
+        buf = io.BytesIO()
+        tiff.save(buf, format="TIFF")
+
+        with pytest.raises(ValueError, match="Unsupported input image format: TIFF"):
+            decode_image_bytes(buf.getvalue())
+
+        # Legitimate control: standard PNG still decodes cleanly.
+        png_bytes = encode_image_pil(_make_test_image(16, 16), fmt="PNG")
+        _, decoded = decode_image_bytes(png_bytes)
+        assert decoded.size == (16, 16)
+
     def test_pixel_values_preserved_png(self):
         """PNG is lossless — pixel values should be exactly preserved."""
         original = _make_test_image()
