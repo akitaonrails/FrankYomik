@@ -8,7 +8,7 @@ import (
 )
 
 func TestDerivedPipelineRevisionMatchesPinnedManifest(t *testing.T) {
-	const expected = "sha256:8066e77bb8fe410ba47e06272081d28f68c986d4fcdfbc0621b9bfaaa4a7426a"
+	const expected = "sha256:298a148518bfa9ac58c6243b43fba554d699a3140d6aa661c535eb284fab153d"
 	if got := derivedPipelineRevision(); got != expected {
 		t.Fatalf("derived revision = %q, want %q", got, expected)
 	}
